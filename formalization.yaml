@@ -1,0 +1,150 @@
+version: v0.4
+project:
+  name: 'The Kourovka Notebook Problem 20.76 (Pyber Abelian Subgroup Bound) and Negative Edge Correlation in Uniform Spanning Trees'
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization of two solved finite-group and
+    algebraic-combinatorics research theorems, matching google-deepmind/formal-conjectures
+    (commit e59248cf36535a88c7294aab38b7e07d6efa4d07) character-for-character over 100% stock
+    Mathlib types (IsPGroup, Subgroup, IsMulCommutative, Nat.card, SimpleGraph, Sym2,
+    SimpleGraph.IsTree, Set.ncard): (1) Kourovka Problem 20.76 (kourovka_20_76; posed by L. Pyber,
+    refuted by K. Muliarchyk 2026, Proposition 6.1), disproving the conjecture that if every
+    abelian normal subgroup of a finite p-group G has order <= p^k then every abelian subgroup of
+    G has order <= p^(2*k); Kourovka2076Proofs.lean constructs the involution-twisted F_2-bilinear
+    semidirect-product 2-group G(A) = T(A) \rtimes_\sigma C_2 of order 2^(2n + 2m + 1) and proves
+    both Muliarchyk's Proposition 6.1 counterexample of order 2^145 (n=59, m=13, r=9, k=42,
+    elementary abelian subgroup of order 2^85 > 2^84) and a smaller order-2^141 counterexample
+    (n=59, m=11, r=10, k=40, elementary abelian subgroup of order 2^81 > 2^80; author-derived
+    parameter optimization of Muliarchyk's Proposition 6.1 counting inequality, novelty unknown) via
+    an exact finite F_2-Grassmannian isotropic-subspace counting theorem with zero hardcoded arrays
+    and zero native_decide; and (2) pairwise negative edge correlation for uniformly random
+    spanning trees of arbitrary finite simple graphs
+    (UniformForests.uniform_forests_negative_association.variants.spanning_tree; Kirchhoff 1847,
+    Feder-Mihail 1992, Grimmett-Winkler 2004), proved from scratch in UniformForestsProofs.lean via
+    algebraic rank-1 affine determinant multilinearity over FractionRing F[X], Kirchhoff's weighted
+    reduced-Laplacian Matrix-Tree theorem (triangularizing reduced tree incidence matrices by
+    unique-path depth), and the regularized 2x2 Weinstein-Aronszajn determinant identity on
+    epsilon * I + A.
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.GR
+  - math.CO
+  - math.PR
+  msc2020:
+  - '20D15'
+  - '05C05'
+  - '05C50'
+  - '60C05'
+  - '68V20'
+sources:
+- title: 'Unsolved Problems in Group Theory. The Kourovka Notebook'
+  authors:
+  - Evgeny I. Khukhro
+  - Victor D. Mazurov
+  type: paper
+  relationship: formalizes
+  id: https://arxiv.org/abs/1401.0300v40
+  location: 'Problem 20.76 (L. Pyber)'
+  note: >-
+    Poses Pyber's question asking whether bounding all abelian normal subgroups of a finite p-group
+    by p^k bounds all abelian subgroups by p^(2k).
+- title: 'Abelian subgroups of finite 2-groups: counterexamples to Problems 20.75 and 20.76'
+  authors:
+  - Kyrylo Muliarchyk
+  type: paper
+  relationship: formalizes
+  id: https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_20_75-20_76_solution.pdf
+  location: 'Proposition 6.1 (September 2026)'
+  note: >-
+    Constructs a finite 2-group of order 2^145 via an involution-twisted F_2-bilinear cocycle and a
+    finite counting argument showing every abelian normal subgroup has order <= 2^42 while an
+    elementary abelian subgroup has order 2^85 > 2^84.
+- title: 'Balanced matroids'
+  authors:
+  - Tomas Feder
+  - Milena Mihail
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1145/129712.129716
+  location: 'Proc. 24th Annual ACM Symposium on Theory of Computing (STOC), 1992, pp. 26-38'
+  note: >-
+    Establishes negative edge correlation and balanced-matroid properties for uniform spanning
+    trees of finite graphs.
+- title: 'Negative association in uniform forests and connected graphs'
+  authors:
+  - Geoffrey R. Grimmett
+  - Stephan N. Winkler
+  type: paper
+  relationship: formalizes
+  id: https://arxiv.org/abs/math/0302185
+  location: 'Random Structures & Algorithms, vol. 24, no. 4, 2004, pp. 444-460'
+  note: >-
+    Formulates the uniform-forest negative edge correlation conjecture and contrasts it with the
+    known Rayleigh / Kirchhoff negative-correlation theorem for uniform spanning trees.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/tree/e59248cf36535a88c7294aab38b7e07d6efa4d07
+  relationship: aligns_with
+  note: >-
+    Aligns character-for-character in theorem types with FormalConjectures/Kourovka/20_76.lean and
+    FormalConjectures/Other/UniformForests.lean at google-deepmind/formal-conjectures commit
+    e59248cf36535a88c7294aab38b7e07d6efa4d07 over stock Mathlib v4.36.0 (replacing the
+    guillemet-escaped dot namespace component Kourovka.«20.76» with the canonical Lean identifier
+    component Kourovka.Problem20_76 for leanexport and comparator compatibility).
+status:
+  scope: >-
+    Complete unconditional Lean 4.36.0 proofs of Kourovka.Problem20_76.kourovka_20_76 and
+    UniformForests.uniform_forests_negative_association.variants.spanning_tree over stock Mathlib
+    v4.36.0 (0 placeholders, 0 custom axioms, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    framework: Google Antigravity
+    tool_setup: >-
+      Lean 4.36.0 stock-Mathlib formalization verified via compile-time Audit.lean axiom and
+      declaration-skeleton parity check, Challenge/Solution constant AST parity verifier, and
+      external leanchecker --fresh Solution replay.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for character-for-character theorem-signature parity with
+    google-deepmind/formal-conjectures commit e59248cf36535a88c7294aab38b7e07d6efa4d07, 100%
+    stock-Mathlib type usage, zero native_decide usage, and standard axiom footprint
+    [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: Kourovka
+  statements:
+  - source: 'Muliarchyk (2026, Proposition 6.1) / Kourovka Notebook Problem 20.76 (Pyber)'
+    lean: Kourovka.Problem20_76.kourovka_20_76
+    module: Solution
+    status: proved
+    note: >-
+      Refutes Pyber's p^(2k) abelian-subgroup order bound for finite p-groups by constructing
+      G(A) = T(A) \rtimes_\sigma C_2 over F_2 and proving both Muliarchyk's Proposition 6.1
+      order-2^145 witness (k=42, |H|=2^85 > 2^84) and an author-derived order-2^141 parameter
+      optimization of Proposition 6.1's counting inequality (k=40, |H|=2^81 > 2^80; novelty unknown)
+      via finite F_2-Grassmannian first-moment counting in Kourovka2076Proofs.lean.
+  - source: 'Kirchhoff (1847), Feder-Mihail (1992), and Grimmett-Winkler (2004) / Uniform spanning tree negative edge correlation'
+    lean: UniformForests.uniform_forests_negative_association.variants.spanning_tree
+    module: Solution
+    status: proved
+    note: >-
+      Proves N({e, f}) * N(empty) <= N({e}) * N({f}) for distinct edges e, f of every finite simple
+      graph G in UniformForestsProofs.lean via algebraic rank-1 determinant multilinearity,
+      Kirchhoff's weighted reduced-Laplacian Matrix-Tree theorem, and the regularized 2x2
+      Weinstein-Aronszajn determinant identity.
+acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Laszlo Pyber, Kyrylo Muliarchyk, Tomas Feder, Milena Mihail, Geoffrey R. Grimmett, and Stephan N. Winkler.

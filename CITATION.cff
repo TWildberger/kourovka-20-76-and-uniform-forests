@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it as below."
+title: "The Kourovka Notebook Problem 20.76 (Pyber Abelian Subgroup Bound) and Negative Edge Correlation in Uniform Spanning Trees in Lean 4.36.0"
+version: 0.1.0
+date-released: 2026-12-22
+license: Apache-2.0
+authors:
+  - family-names: Wildberger
+    given-names: Tyler
+    orcid: "https://orcid.org/0009-0004-8896-0539"
+keywords:
+  - Lean 4
+  - Mathlib
+  - Kourovka Notebook
+  - finite p-groups
+  - abelian normal subgroups
+  - bilinear cocycles
+  - Matrix-Tree theorem
+  - uniform spanning trees
+  - negative association
