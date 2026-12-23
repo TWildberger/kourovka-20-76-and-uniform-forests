@@ -79,12 +79,13 @@ sources:
   - Geoffrey R. Grimmett
   - Stephan N. Winkler
   type: paper
-  relationship: formalizes
+  relationship: background
   id: https://arxiv.org/abs/math/0302185
   location: 'Random Structures & Algorithms, vol. 24, no. 4, 2004, pp. 444-460'
   note: >-
-    Formulates the uniform-forest negative edge correlation conjecture and contrasts it with the
-    known Rayleigh / Kirchhoff negative-correlation theorem for uniform spanning trees.
+    Background reference formulating the open uniform-forest negative edge correlation conjecture
+    and contrasting it with the classical Rayleigh / Kirchhoff pairwise negative-correlation theorem
+    for uniform spanning trees proved here.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures/tree/e59248cf36535a88c7294aab38b7e07d6efa4d07
   relationship: aligns_with
@@ -112,9 +113,12 @@ automation:
     - Gemini Carbon
     framework: Google Antigravity
     tool_setup: >-
-      Lean 4.36.0 stock-Mathlib formalization verified via compile-time Audit.lean axiom and
-      declaration-skeleton parity check, Challenge/Solution constant AST parity verifier, and
-      external leanchecker --fresh Solution replay.
+      Under Tyler Wildberger's direction, Gemini Carbon (running in Google Antigravity) designed,
+      drafted, and iteratively debugged the Lean 4.36.0 proof modules (Kourovka2076Proofs.lean and
+      UniformForestsProofs.lean), executed the companion Python parameter and finite-graph audits,
+      and ran compile-time Audit.lean axiom and declaration-skeleton parity checks,
+      Challenge/Solution constant AST parity verification, and external leanchecker --fresh Solution
+      replay.
 fidelity:
   divergences: []
 review:
@@ -138,13 +142,15 @@ alignment:
       order-2^145 witness (k=42, |H|=2^85 > 2^84) and an author-derived order-2^141 parameter
       optimization of Proposition 6.1's counting inequality (k=40, |H|=2^81 > 2^80; novelty unknown)
       via finite F_2-Grassmannian first-moment counting in Kourovka2076Proofs.lean.
-  - source: 'Kirchhoff (1847), Feder-Mihail (1992), and Grimmett-Winkler (2004) / Uniform spanning tree negative edge correlation'
+  - source: 'Kirchhoff (1847) and Feder-Mihail (1992) / Uniform spanning tree pairwise negative edge correlation'
     lean: UniformForests.uniform_forests_negative_association.variants.spanning_tree
     module: Solution
     status: proved
     note: >-
       Proves N({e, f}) * N(empty) <= N({e}) * N({f}) for distinct edges e, f of every finite simple
-      graph G in UniformForestsProofs.lean via algebraic rank-1 determinant multilinearity,
-      Kirchhoff's weighted reduced-Laplacian Matrix-Tree theorem, and the regularized 2x2
-      Weinstein-Aronszajn determinant identity.
+      graph G in UniformForestsProofs.lean via algebraic rank-1 determinant multilinearity over
+      FractionRing F[X], Kirchhoff's weighted reduced-Laplacian Matrix-Tree theorem (using unique-path
+      depth triangularization on trees and a disconnected non-tree connected-component indicator
+      kernel vector on non-trees of size |V|-1), and the regularized 2x2 Weinstein-Aronszajn
+      determinant identity.
 acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Laszlo Pyber, Kyrylo Muliarchyk, Tomas Feder, Milena Mihail, Geoffrey R. Grimmett, and Stephan N. Winkler.
