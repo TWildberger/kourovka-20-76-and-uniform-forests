@@ -18,8 +18,10 @@ Provides unconditional Lean `v4.36.0` proofs over stock `Mathlib` of:
    $p^{2k}$ abelian-subgroup order conjecture by constructing the involution-twisted $\mathbb{F}_2$
    bilinear semidirect-product $2$-group $G(A) = T(A) \rtimes_{\sigma} C_2$ and establishing both
    Muliarchyk's Proposition 6.1 counterexample of order $2^{145}$ ($k = 42$, elementary abelian
-   subgroup of order $2^{85} > 2^{84}$) and the minimum-order $2^{141}$ re-parametrization
-   ($k = 40$, elementary abelian subgroup of order $2^{81} > 2^{80}$) via an exact finite
+   subgroup of order $2^{85} > 2^{84}$) and the existence of a smaller counterexample of order
+   $2^{141}$ ($k = 40$, elementary abelian subgroup of order $2^{81} > 2^{80}$, obtained at
+   $(n, m, r) = (59, 11, 10)$, the smallest order found in the bounded parameter search
+   $1 \le n \le 120$, $1 \le m \le 40$, $2 \le r \le 25$; novelty unknown) via an exact finite
    $\mathbb{F}_2$-Grassmannian isotropic-subspace counting theorem.
 2. `UniformForests.uniform_forests_negative_association.variants.spanning_tree` (Kirchhoff 1847;
    Feder–Mihail 1992): proves pairwise negative edge correlation

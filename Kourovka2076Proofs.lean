@@ -1166,7 +1166,7 @@ theorem exists_no_isotropic_subspace (n m r : ℕ) (hr : 1 ≤ r)
     Nat.le_of_mul_le_mul_right hMulLe hBilinPos
   exact absurd hSubLt (not_lt_of_ge hGe)
 
-/-! ### 5. Muliarchyk's Proposition 6.1 ($|G_0| = 2^{145}$) & Optimal $2^{141}$ Counterexamples -/
+/-! ### 5. Muliarchyk's Proposition 6.1 ($|G_0| = 2^{145}$) & Smaller Order-$2^{141}$ Counterexamples -/
 
 set_option exponentiation.threshold 512 in
 theorem exists_muliarchyk_prop_6_1_group :

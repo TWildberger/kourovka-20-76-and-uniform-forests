@@ -12,9 +12,10 @@ project:
     G has order <= p^(2*k); Kourovka2076Proofs.lean constructs the involution-twisted F_2-bilinear
     semidirect-product 2-group G(A) = T(A) \rtimes_\sigma C_2 of order 2^(2n + 2m + 1) and proves
     both Muliarchyk's Proposition 6.1 counterexample of order 2^145 (n=59, m=13, r=9, k=42,
-    elementary abelian subgroup of order 2^85 > 2^84) and a smaller order-2^141 counterexample
-    (n=59, m=11, r=10, k=40, elementary abelian subgroup of order 2^81 > 2^80; author-derived
-    parameter optimization of Muliarchyk's Proposition 6.1 counting inequality, novelty unknown) via
+    elementary abelian subgroup of order 2^85 > 2^84) and the existence of a smaller order-2^141
+    counterexample (n=59, m=11, r=10, k=40, elementary abelian subgroup of order 2^81 > 2^80;
+    smallest order found in the bounded parameter search 1 <= n <= 120, 1 <= m <= 40, 2 <= r <= 25
+    on Muliarchyk's Proposition 6.1 counting inequality, novelty unknown) via
     an exact finite F_2-Grassmannian isotropic-subspace counting theorem with zero hardcoded arrays
     and zero native_decide; and (2) pairwise negative edge correlation for uniformly random
     spanning trees of arbitrary finite simple graphs
@@ -139,8 +140,10 @@ alignment:
     note: >-
       Refutes Pyber's p^(2k) abelian-subgroup order bound for finite p-groups by constructing
       G(A) = T(A) \rtimes_\sigma C_2 over F_2 and proving both Muliarchyk's Proposition 6.1
-      order-2^145 witness (k=42, |H|=2^85 > 2^84) and an author-derived order-2^141 parameter
-      optimization of Proposition 6.1's counting inequality (k=40, |H|=2^81 > 2^80; novelty unknown)
+      order-2^145 witness (k=42, |H|=2^85 > 2^84) and the existence of a smaller order-2^141
+      counterexample at (n, m, r) = (59, 11, 10) (k=40, |H|=2^81 > 2^80; smallest order found in
+      the bounded search 1 <= n <= 120, 1 <= m <= 40, 2 <= r <= 25 on Proposition 6.1's counting
+      inequality; novelty unknown)
       via finite F_2-Grassmannian first-moment counting in Kourovka2076Proofs.lean.
   - source: 'Kirchhoff (1847) and Feder-Mihail (1992) / Uniform spanning tree pairwise negative edge correlation'
     lean: UniformForests.uniform_forests_negative_association.variants.spanning_tree
